@@ -1,0 +1,19 @@
+# plex.container
+[Container]
+ContainerName=plex
+Image=lscr.io/linuxserver/plex:latest
+Environment=PUID=%U
+Environment=PGID=%G
+Environment=TZ=Australia/Sydney
+Environment=VERSION=docker
+Network=host
+Volume=%h/.plex:/config:z
+Volume=%h/Videos/TV:/tv:z
+Volume=%h/Videos/Movies:/movies:z
+AutoUpdate=registry
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
